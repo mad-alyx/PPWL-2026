@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum 8 - Custom Component</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style type="text/tailwindcss">
+        /* Menggunakan @layer components untuk meringkas class yang repetitif */
+        @layer components {
+            .btn-tab-active {
+                @apply px-4 py-2 text-sm font-medium border-b-2 border-blue-500 text-blue-600;
+            }
+            
+            .btn-tab-inactive {
+                @apply px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-blue-600 hover:border-blue-300 transition;
+            }
+
+            /* Contoh merubah properti warna menjadi custom tertentu sesuai instruksi */
+            .tab-container {
+                @apply flex border-b border-gray-300 bg-slate-50;
+            }
+        }
+    </style>
+</head>
+<body class="p-10">
+
+    <div class="w-full max-w-md">
+        <div class="tab-container">
+            <button class="btn-tab-active">
+                Tab 1
+            </button>
+
+            <button class="btn-tab-inactive">
+                Tab 2
+            </button>
+
+            <button class="btn-tab-inactive">
+                Tab 3
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
